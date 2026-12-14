@@ -79,8 +79,8 @@
         <puntos_paso>
             <punto_paso nombre="Los Nietos">
                 <coordenadas>
-                    <latitud unidades="grados">37.64330</latitud>
-                    <longitud unidades="grados">-0.83500</longitud>
+                    <latitud unidades="grados">37.65050</latitud>
+                    <longitud unidades="grados">-0.78560</longitud>
                     <altitud unidades="m">10</altitud>
                 </coordenadas>
                 <distancia_salida unidades="km">23.0</distancia_salida>

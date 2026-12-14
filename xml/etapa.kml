@@ -14,14 +14,14 @@
       <name>Los Nietos</name>
       <description>Km: 23.0 | Altitud: 10 m</description>
       <Point>
-        <coordinates>-0.835,37.6433,10</coordinates>
+        <coordinates>-0.7856,37.6505,10</coordinates>
       </Point>
     </Placemark>
     <Placemark>
       <name>Los Alcázares</name>
       <description>Km: 36.2 | Altitud: 10 m</description>
       <Point>
-        <coordinates>-0.835,37.7428,10</coordinates>
+        <coordinates>-0.8497,37.7444,10</coordinates>
       </Point>
     </Placemark>
     <Placemark>
@@ -72,7 +72,7 @@
         <tessellate>1</tessellate>
         <altitudeMode>clampToGround</altitudeMode>
         <coordinates>
-          -0.97692,37.5994,39 -0.835,37.6433,10 -0.835,37.7428,10 -0.9611,37.7428,36 -1.1711,37.7203,128 -1.5,37.7711,225 -1.5739,37.7925,623 -1.70456,37.66017,337
+          -0.97692,37.5994,39 -0.95,37.61 -0.915,37.628 -0.871,37.65 -0.83,37.645 -0.7856,37.6505,10 -0.808,37.662 -0.8291,37.6797 -0.85,37.69 -0.862,37.705 -0.868,37.725 -0.8497,37.7444,10 -0.9611,37.7428,36 -1.1711,37.7203,128 -1.5,37.7711,225 -1.5739,37.7925,623 -1.70456,37.66017,337
         </coordinates>
       </LineString>
     </Placemark>

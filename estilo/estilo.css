@@ -76,8 +76,8 @@ header h1 a {
     font-weight: bold;
 }
 
-/*Especificidad: 003*/
-header + nav > ol {
+/*Especificidad: 012*/
+nav[aria-label="migas"] > ol {
     font-size: 0.85em;
     list-style: none;
     padding-left: 0;
@@ -140,4 +140,16 @@ th {
 /*Especificidad: 003*/
 section:has(article) article {
     text-align: center;
+}
+
+/*Especificidad: 011*/
+input[type="search"] {
+    border: none;
+}
+
+/* Resaltado de búsqueda: amarillo con texto negro (contraste 19.56:1, Nivel AAA) */
+/*Especificidad: 001*/
+mark {
+    background-color: #FFFF00;
+    color: var(--color-negro);
 }

@@ -1,3 +1,4 @@
+
 /* **************************************************/
 /*                  LaVuelta2026                    */
 /*                Estilos layout                    */
@@ -15,9 +16,10 @@
 body {
     min-height: 100vh;
     display: grid;
-    grid-template-rows: auto auto 1fr auto;
+    grid-template-rows: auto auto auto 1fr auto;
     grid-template-areas:
         "cabecera"
+        "herramientas"
         "migas"
         "contenido"
         "pie";
@@ -44,7 +46,36 @@ header nav {
 }
 
 /*Especificidad: 002*/
-header + nav {
+header > button {
+    display: none;
+}
+
+/* Herramientas */
+
+/*Especificidad: 002*/
+div:has(search) {
+    grid-area: herramientas;
+    justify-self: end;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.3em 0.5em;
+    margin: 0.5em 1em 0 0;
+}
+
+/*Especificidad: 001*/
+search {
+    border: 2px solid var(--color-principal);
+}
+
+/*Especificidad: 012*/
+search label img {
+    cursor: pointer;
+}
+
+/*Especificidad: 011*/
+nav[aria-label="migas"] {
     grid-area: migas;
     padding: 0 1em;
 }
@@ -53,6 +84,32 @@ header + nav {
 main {
     grid-area: contenido;
     padding: 1em;
+    min-width: 0; /* Evita que el contenido ancho ensanche la columna del grid */
+}
+
+/* Prevención del desbordamiento horizontal                      */
+
+/*Especificidad: 001*/
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/*Especificidad: 001*/
+textarea {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/*Especificidad: 001*/
+pre {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/*Especificidad: 002*/
+main a {
+    overflow-wrap: break-word;
 }
 
 /*Especificidad: 001*/
@@ -125,6 +182,11 @@ video, audio {
     height: auto;
 }
 
+/*Especificidad: 001*/
+audio {
+    height: 54px; /*ADVERTENCIA: redefinición de la propiedad con valor original auto */
+}
+
 /* Posicionamiento del formulario mediante Flexbox  */
 
 /*Especificidad: 001*/
@@ -143,6 +205,7 @@ form > fieldset {
     gap: 0.8em;
     width: fit-content;
     max-width: 100%;
+    min-width: 0;
     box-sizing: border-box;
 }
 
@@ -162,6 +225,15 @@ form button[type="submit"] {
     width: fit-content;
 }
 
+/* Mapa dinámico de la etapa (Leaflet)                           */
+
+/*Especificidad: 003*/
+main > section > div {
+    width: 100%;
+    max-width: 640px;
+    height: 30em;
+}
+
 /* Adaptabilidad general (Media Queries)                         */
 
 /* Tarea 9.1: Media query para tabletas (ancho <= 1024px) */
@@ -172,18 +244,33 @@ form button[type="submit"] {
     }
 
     /*Especificidad: 001*/
-    header {
+    header,
+    div:has(search) {
         flex-direction: column; /*ADVERTENCIA: redefinición de la propiedad con valor original row */
     }
 
     /*Especificidad: 002*/
+    header > button {
+        display: block; /*ADVERTENCIA: redefinición de la propiedad con valor original none */
+        margin-bottom: 0.5em;
+    }
+
+    /*Especificidad: 002*/
     header nav {
+        display: none; /*ADVERTENCIA: redefinición de la propiedad con valor original flex */
         justify-content: space-between;
         width: 100%;
     }
 
-    /*Especificidad: 002*/
-    header + nav {
+    /*Especificidad: 011*/
+    nav.abierto {
+        display: flex; /*ADVERTENCIA: redefinición de la propiedad con valor original none */
+        flex-direction: column; /*ADVERTENCIA: redefinición de la propiedad con valor original row */
+        gap: 1em;
+    }
+
+    /*Especificidad: 011*/
+    nav[aria-label="migas"] {
         display: none;
     }
 }
@@ -197,12 +284,21 @@ form button[type="submit"] {
 
     /*Especificidad: 002*/
     header nav {
-        flex-direction: column; /*ADVERTENCIA: redefinición de la propiedad con valor original row */
         align-items: center;
     }
 
-    /* Especificidad: 001 */
-    form, form > fieldset {
-        width: 100%;
+    /*Especificidad: 003*/
+    article h2 + img {
+        display: block;
+        width: calc(100% + 2em); /* Compensa el padding de 1em a cada lado de main */
+        max-width: none; /*ADVERTENCIA: redefinición de la propiedad con valor original 100% */
+        margin-left: -1em;
+        object-fit: cover;
+    }
+
+    /*Especificidad: 003*/
+    main > section > div {
+        max-width: none; /*ADVERTENCIA: redefinición de la propiedad con valor original 640px */
+        height: 20em; /*ADVERTENCIA: redefinición de la propiedad con valor original 30em */
     }
 }

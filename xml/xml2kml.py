@@ -13,6 +13,18 @@ import xml.etree.ElementTree as ET
 class KmlGenerator:
     """Clase orientada a objetos para extraer datos por XPath y construir un KML."""
 
+    PUNTOS_TRAZADO = [
+        (5.0, -0.9500, 37.6100),
+        (10.0, -0.9150, 37.6280),
+        (15.0, -0.8710, 37.6500),
+        (19.0, -0.8300, 37.6450),
+        (27.0, -0.8080, 37.6620),
+        (30.0, -0.8291, 37.6797),
+        (32.0, -0.8500, 37.6900),
+        (33.5, -0.8620, 37.7050),
+        (35.0, -0.8680, 37.7250),
+    ]
+
     def __init__(self, xml_file="etapaEsquema.xml", kml_file="etapa.kml"):
         self.xml_file = xml_file
         self.kml_file = kml_file
@@ -127,7 +139,10 @@ class KmlGenerator:
         kml.append('        <tessellate>1</tessellate>')
         kml.append('        <altitudeMode>clampToGround</altitudeMode>')
         kml.append('        <coordinates>')
-        coords_str = " ".join([f'{p["lon"]},{p["lat"]},{p["alt"]}' for p in puntos])
+        recorrido = [(p["dist"], f'{p["lon"]},{p["lat"]},{p["alt"]}') for p in puntos]
+        recorrido += [(km, f'{lon},{lat}') for km, lon, lat in self.PUNTOS_TRAZADO]
+        recorrido.sort(key=lambda x: x[0])
+        coords_str = " ".join([coord for _, coord in recorrido])
         kml.append(f'          {coords_str}')
         kml.append('        </coordinates>')
         kml.append('      </LineString>')

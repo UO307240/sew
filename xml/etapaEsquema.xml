@@ -78,16 +78,16 @@ xsi:schemaLocation="http://www.uniovi.es etapa.xsd">
         <puntos_paso>
             <punto_paso nombre = "Los Nietos">
                 <coordenadas>
-                    <latitud unidades="grados">37.6433</latitud>
-                    <longitud unidades="grados">-0.835</longitud>
+                    <latitud unidades="grados">37.6505</latitud>
+                    <longitud unidades="grados">-0.7856</longitud>
                     <altitud unidades="m">10</altitud>
                 </coordenadas>
                 <distancia_salida unidades="km">23</distancia_salida>
             </punto_paso>
             <punto_paso nombre = "Los Alcázares">
                 <coordenadas>
-                    <latitud unidades="grados">37.7428</latitud>
-                    <longitud unidades="grados">-0.835</longitud>
+                    <latitud unidades="grados">37.7444</latitud>
+                    <longitud unidades="grados">-0.8497</longitud>
                     <altitud unidades="m">10</altitud>
                 </coordenadas>
                 <distancia_salida unidades="km">36.2</distancia_salida>
